@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#163e32">
+<meta name="robots" content="noindex,nofollow">
+<title>Merry Fishmas!</title>
+<style>
+:root{
+  --ink:#24362f;--paper:#faf6ed;--cream:#fffaf1;--gold:#c6a46a;
+  --green:#153e32;--green-dark:#102b25;--muted:#69756a;--rose:#a94b59;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--green-dark)}
+body{color:var(--ink);overscroll-behavior-x:none}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #d29e5f;outline-offset:5px}
+button:disabled{opacity:.35;cursor:default}
+.app{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;display:flex;
+  align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));
+  background:radial-gradient(ellipse at 50% 0%,#32624e 0%,#173d32 48%,#102c26 100%);}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.flake{position:absolute;top:-20px;left:var(--x);width:var(--s);height:var(--s);
+  border-radius:50%;background:#fffdf4;opacity:var(--o);animation:fall var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes fall{to{transform:translate(var(--drift),105vh)}}
+.book{width:min(100%,440px);min-height:min(760px,calc(100dvh - 24px));max-width:440px;
+  display:flex;flex-direction:column;background:var(--paper);position:relative;overflow:hidden;
+  border-radius:22px;border:1px solid #d3c1a0;box-shadow:0 22px 68px #071e1ba0,inset 0 0 0 1px #fff;}
+.book:before{content:"";position:absolute;inset:10px;border:1px solid #c6a46a66;border-radius:14px;pointer-events:none;z-index:2}
+.top{display:flex;gap:5px;padding:25px 26px 12px;position:relative;z-index:3}
+.step{height:3px;background:#d8d7cd;border-radius:9px;flex:1;transition:background .3s}
+.step.seen{background:var(--gold)}
+main{flex:1;display:grid;min-height:0;padding:8px 26px 16px;align-items:center}
+.slide{display:none;text-align:center;align-self:center;animation:enter .48s cubic-bezier(.22,.7,.3,1);width:100%}
+.slide.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font-size:.68rem;font-family:system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#806e50;margin:0 0 11px}
+h1,h2{font-weight:400;line-height:1.05;letter-spacing:-.04em;margin:12px 0}
+h1{font-size:clamp(2.5rem,9vw,3.7rem)}
+h2{font-size:clamp(2.1rem,8vw,3.3rem)}
+p{line-height:1.55;font-size:clamp(1rem,4.2vw,1.18rem);margin:13px auto;max-width:310px;color:#526159}
+.ornament{font-size:1.2rem;color:#ab8951;letter-spacing:.33em;margin:18px 0}
+.primary{border:1px solid #c8ae7d;color:#fff9ea;background:var(--green);padding:15px 23px;min-height:52px;border-radius:999px;
+ box-shadow:0 5px 12px #102c261b;transition:transform .2s,background .2s}
+.primary:hover{background:#275847;transform:translateY(-1px)}
+.primary:active{transform:scale(.97)}
+.navigation{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:12px 25px 25px;position:relative;z-index:3;
+  border-top:1px solid #c7a9732d}
+.nav-btn{border:0;background:none;min-width:44px;min-height:48px;color:var(--green);font-family:system-ui,sans-serif;font-size:14px;font-weight:550;padding:8px 5px}
+.nav-btn:first-child{text-align:left}.nav-btn:last-child{text-align:right}
+.counter{font:11px system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.art{margin:15px auto 20px;max-width:300px;position:relative}
+.gift-scene{height:235px;display:grid;place-items:center;position:relative}
+.gift-scene:before{content:"";position:absolute;bottom:13px;width:215px;height:21px;background:#c9ad7424;border-radius:50%}
+.gift{width:155px;height:116px;position:relative;margin-top:36px;border:1px solid #a98b54;border-radius:3px;
+ background:repeating-linear-gradient(90deg,#e6dec9 0,#e6dec9 2px,#ece5d6 2px,#ece5d6 15px);box-shadow:5px 14px 18px #6a552329}
+.gift:before,.lid:before{content:"";position:absolute;left:42%;width:20%;top:0;bottom:0;background:linear-gradient(90deg,#b99250,#ead5a0,#c09b58)}
+.gift:after{content:"";position:absolute;left:0;right:0;top:41%;height:19%;background:linear-gradient(#c7a264,#ebd49d,#bb9658)}
+.lid{position:absolute;width:173px;height:30px;left:-10px;top:-13px;background:#f4eddd;border:1px solid #b09360;border-radius:4px;z-index:3;
+  transition:transform .65s cubic-bezier(.2,.75,.3,1)}
+.bow{position:absolute;top:-28px;left:72px;width:26px;height:26px;z-index:4;border-radius:50%;background:linear-gradient(120deg,#f4dba2,#ba8d4a)}
+.bow:before,.bow:after{content:"";position:absolute;width:52px;height:31px;top:-12px;border:9px solid #cfaa6a;border-radius:55% 65% 55% 30%;
+  transform:rotate(27deg);right:16px;box-shadow:inset 0 2px 0 #f1d598}
+.bow:after{left:16px;right:auto;transform:scaleX(-1) rotate(27deg)}
+.gift.open .lid{transform:translate(-5px,-74px) rotate(-11deg)}
+.gift.open .bow{transform:translate(-5px,-74px) rotate(-11deg);transition:transform .65s}
+.spark{position:absolute;color:#b99a61;font-size:24px;animation:twinkle 2.8s infinite alternate}
+.spark:nth-of-type(1){left:13%;top:22%}.spark:nth-of-type(2){right:12%;top:31%;animation-delay:.9s}.spark:nth-of-type(3){right:20%;bottom:9%;font-size:15px;animation-delay:1.2s}
+@keyframes twinkle{to{opacity:.4;transform:scale(.85)}}
+.fish-scene{height:218px;background:linear-gradient(#dbece9,#c3dbd5);border:1px solid #b4c9bd;border-radius:47% 47% 44% 44% / 49% 49% 51% 51%;overflow:hidden;display:grid;place-items:center;}
+.fish{position:relative;width:151px;height:85px;background:linear-gradient(165deg,#315b71 0 42%,#e7eeeb 43% 100%);border:2px solid #315767;border-radius:56% 46% 48% 51%;
+ transform:rotate(-7deg);box-shadow:inset 0 -6px 8px #9db8bc45;}
+.fish:before{content:"";position:absolute;right:-41px;top:8px;width:44px;height:67px;background:#416b80;clip-path:polygon(0 46%,100% 0,70% 49%,100% 100%);z-index:-1}
+.fish:after{content:"";position:absolute;left:25px;top:32px;width:8px;height:8px;border-radius:50%;background:#213b44;box-shadow:-2px 14px 0 -1px #cb9393}
+.fish .fin{position:absolute;width:35px;height:19px;left:68px;top:51px;border-radius:100% 20% 100% 20%;transform:rotate(-24deg);background:#87aab9;border:1px solid #587b87}
+.hat{position:absolute;top:-37px;left:18px;width:66px;height:44px;background:#ad4951;clip-path:polygon(0 100%,37% 0,100% 100%);transform:rotate(-14deg)}
+.hat-brim{position:absolute;top:0;left:11px;width:76px;height:13px;background:#fff9ea;border-radius:10px;transform:rotate(-7deg)}
+.pom{position:absolute;top:-37px;left:30px;width:13px;height:13px;background:#fff9ea;border-radius:50%}
+.bubble{position:absolute;border:1px solid #fff;border-radius:50%;width:13px;height:13px;left:15%;top:35%}
+.bubble.b2{left:22%;top:20%;width:8px;height:8px}.bubble.b3{left:10%;top:53%;width:7px;height:7px}
+.caption{font:12px/1.4 system-ui,sans-serif;color:#61736d;margin:10px auto}
+.polaroids{display:flex;justify-content:center;align-items:center;gap:0;margin:22px auto 30px}
+.polaroid{width:135px;max-width:48%;padding:8px 8px 14px;background:white;box-shadow:0 6px 14px #60594726;transform:rotate(-6deg);border:1px solid #ece4d3}
+.polaroid:nth-child(2){transform:rotate(7deg) translateY(13px);margin-left:-5px}
+.picture{height:112px;display:grid;place-items:center;background:linear-gradient(145deg,#c1d0c1,#e7e5d7);color:#33634e;font-size:2rem}
+.polaroid:nth-child(2) .picture{background:linear-gradient(145deg,#c8dce1,#e7e9e3);color:#526f87}
+.polaroid p{font:11px/1.25 system-ui,sans-serif;color:#6a7069;margin:9px 0 0}
+.letter{margin:24px auto;position:relative;padding:28px 19px 22px;max-width:300px;border:1px solid #d0ba8c;background:#fffaf0;
+ box-shadow:0 6px 19px #a48a4320;text-align:left}
+.letter:before{content:"";position:absolute;inset:8px;border:1px solid #d8c49b91;pointer-events:none}
+.letter p{font-size:1rem;margin:7px 0;color:#4c5146;position:relative}
+.letter .sign{font-style:italic;text-align:right;color:#95664f;margin-top:16px}
+.heart-art{height:140px;display:grid;place-items:center}
+.heart{position:relative;width:83px;height:83px;transform:rotate(-45deg);background:#b65b69;border-radius:3px;box-shadow:0 5px 20px #a53f4c22}
+.heart:before,.heart:after{content:"";position:absolute;width:83px;height:83px;background:#b65b69;border-radius:50%}
+.heart:before{top:-41px;left:0}.heart:after{left:41px;top:0}
+.valentine .primary{background:#a94b59;border-color:#c8888e}
+.valentine .primary:hover{background:#923845}
+#valentine-response{min-height:1.5em;font-size:1rem;color:#984753;font-style:italic}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+/* SIMPLE CHRISTMAS PRESENT */
+
+.simple-present {
+    position: relative;
+    width: 180px;
+    height: 190px;
+    margin: 15px auto;
+}
+
+
+/* MAIN BODY OF THE PRESENT */
+
+.present-base {
+    position: absolute;
+    width: 140px;
+    height: 100px;
+    left: 20px;
+    top: 82px;
+
+    background-color: #e8dcc3;
+    border: 1px solid #c4af87;
+    border-radius: 3px;
+
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+/* REMOVABLE LID */
+
+.present-lid {
+    position: absolute;
+    width: 150px;
+    height: 28px;
+    left: 15px;
+    top: 58px;
+
+    background-color: #f4ead5;
+    border: 1px solid #c4af87;
+    border-radius: 3px;
+
+    z-index: 2;
+
+    transition: transform 1.5s ease-in-out;
+}
+
+
+
+/* GOLD RIBBON */
+
+.present-base::after,
+.present-lid::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background-color: #c9a66b;
+}
+/* Extend the ribbon over the top of the lid */
+
+.present-lid::after {
+    top: -3px;
+    height: calc(100% + 4px);
+    border-radius: 2px 2px 0 0;
+}
+
+/* Slightly darker ribbon on the main body */
+
+.present-base::after {
+    background-color: #bc985e;
+}
+/* OPENING ANIMATION */
+
+.simple-present.open .present-lid {
+    transform: translate(-8px,-55px) rotate(-12deg);
+}
+.celebrate {
+    position: absolute;
+    top: -80px;
+    left: var(--x);
+
+    font-size: var(--s);
+    color: var(--c);
+
+    animation: celebrate var(--duration) linear forwards;
+    animation-delay: var(--d);
+}
+@keyframes celebrate {
+    from {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate(var(--drift), 115vh)
+                   rotate(var(--rotation, 360deg));
+        opacity: 0;
+    }
+}
+/* Artwork can be substituted without changing the layout. Add your own <img class="artwork">. */
+.artwork{display:block;max-width:100%;max-height:290px;width:auto;height:auto;object-fit:contain;margin:18px auto;border-radius:12px}
+@media(max-width:370px){.app{padding:8px}.book{border-radius:16px;min-height:calc(100dvh - 16px)}.top{padding:20px 18px 6px}main{padding:8px 18px 10px}.navigation{padding:8px 18px 17px}.gift-scene{height:190px}.fish-scene{height:175px}.polaroid .picture{height:90px}.letter{margin:16px auto;padding:20px 15px}.art{margin:10px auto 14px}}
+@media(min-width:800px){.book{min-height:690px}}
+@media(max-height:560px) and (orientation:landscape){.book{min-height:unset}.app{align-items:flex-start}.gift-scene{height:190px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.snow{display:none}}
+/* Smaller card on mobile phones */
+
+@media (max-width: 600px) {
+
+    .app {
+        padding: 26px 24px;
+    }
+
+    .book {
+        min-height: min(720px, calc(100dvh - 52px));
+    }
+
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="snow" aria-hidden="true"></div>
+  <article class="book" aria-label="Christmas card">
+    <div class="top" id="progress" aria-hidden="true"></div>
+    <main id="story">
+      <!-- SLIDE 1: Opening. Edit the text here! -->
+      <section class="slide active" aria-labelledby="title1">
+        <div class="eyebrow">Za Dinu</div>
+        <h1 id="title1">Sretan<br>Božić!</h1>
+        <div class="simple-present" id="gift">
+          <div class="present-base"></div>
+          <div class="present-lid"></div>
+        </div>
+        <p>A little Christmas surprise I made just for you!</p>
+        <button class="primary" id="open-gift">Open your present →</button>
+      </section>
+      <!-- SLIDE 2: Replace the fish-scene div with your finished drawing, e.g. <img class="artwork" src="fishmas.jpg" alt="My Merry Fishmas drawing">. -->
+      <section class="slide" aria-labelledby="title2">
+        <img class="artwork"
+        src="images/Tuna Sprite.png"
+        alt="Christmas tuna">
+        <h2 id="title2">Merry Fishmas!</h2>
+        <p>Of course there had to be another fish...</p>
+      </section>
+      <!-- SLIDE 3: Add your own pictures/illustrations here. Keep anything private off public hosting. -->
+      <section class="slide" aria-labelledby="title3">
+        <h2 id="title3">The little things</h2>
+        <div class="polaroids">
+          <div class="polaroid"><div class="picture" aria-hidden="true">✦</div><p>Cosy movie nights</p></div>
+          <div class="polaroid"><div class="picture" aria-hidden="true">❄</div><p>More adventures</p></div>
+        </div>
+        <p>Here's to all the little moments we've shared, and to all the ones still to come...</p>
+      </section>
+      <!-- SLIDE 4: Draft wording only; replace with your own note. -->
+      <section class="slide" aria-labelledby="title4">
+        <div class="ornament" aria-hidden="true">✧</div>
+        <h2 id="title4">A small note</h2>
+        <div class="letter">
+          <p>Dear Dina,</p>
+          <p>I hope this made you smile. You make me very happy and I'm really looking forward to making even more memories with you this year!</p>
+          <p class="sign">Owen x</p>
+        </div>
+        <p>But there is one last thing…</p>
+      </section>
+      <!-- SLIDE 5: No answer is collected or transmitted. -->
+      <section class="slide valentine" aria-labelledby="title5">
+        <div class="heart-art" aria-hidden="true"><div class="heart"></div></div>
+        <h2 id="title5">Will you be<br>my Valentine?</h2>
+        <button class="primary" id="celebrate">A little heart for you ♡</button>
+        <p id="valentine-response" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer class="navigation">
+      <button type="button" class="nav-btn" id="back" aria-label="Previous slide">← Back</button>
+      <span class="counter" id="counter" aria-live="polite">1 / 5</span>
+      <button type="button" class="nav-btn" id="next" aria-label="Next slide">Next →</button>
+    </footer>
+  </article>
+  <div id="confetti" aria-hidden="true"></div>
+</div>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const progress = document.getElementById('progress');
+  const counter = document.getElementById('counter');
+  const back = document.getElementById('back');
+  const next = document.getElementById('next');
+  const gift = document.getElementById('gift');
+  const openGift = document.getElementById('open-gift');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0, opening = false, giftTimer;
+  slides.forEach(() => { const el = document.createElement('span'); el.className = 'step'; progress.append(el); });
+  function show(i) {
+    clearTimeout(giftTimer); opening = false; openGift.disabled = false;
+    index = Math.max(0,Math.min(i,slides.length-1));
+    // Hide navigation on the opening screen
+
+document.querySelector('.navigation').style.display =
+    index === 0 ? 'none' : '';
+    slides.forEach((el,n) => {
+      el.classList.toggle('active', n===index);
+      el.setAttribute('aria-hidden', n===index?'false':'true');
+    });
+    [...progress.children].forEach((el,n)=>el.classList.toggle('seen',n<=index));
+    counter.textContent = index + ' / ' + (slides.length - 1);
+    back.disabled = index <= 1;
+    next.textContent = index===slides.length-1?'Start again ↻':'Next →';
+    next.setAttribute('aria-label',index===slides.length-1?'Restart presentation':'Next slide');
+    if(index===0)gift.classList.remove('open');
+    if(index!==slides.length-1){document.getElementById('valentine-response').textContent='';document.getElementById('confetti').replaceChildren();}
+  }
+  function advance(){show(index===slides.length-1?0:index+1)}
+  back.addEventListener('click',()=>show(index-1));
+  next.addEventListener('click',advance);
+  openGift.addEventListener('click', () => {
+
+    if (opening) return;
+
+    opening = true;
+    openGift.disabled = true;
+
+    gift.classList.add('open');
+
+    giftTimer = setTimeout(() => {
+        show(1);
+    }, reduced.matches ? 0 : 1800);
+
+});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){e.preventDefault();show(index-1);}
+    if(e.key==='ArrowRight'){e.preventDefault();advance();}
+  });
+  let start=null;
+  const story=document.getElementById('story');
+  story.addEventListener('touchstart',e=>{
+    if(e.touches.length===1&&!e.target.closest('button'))start={x:e.touches[0].clientX,y:e.touches[0].clientY};else start=null;
+  },{passive:true});
+  story.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;
+    start=null;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){
+      if(dx<0&&index<slides.length-1)show(index+1);
+      if(dx>0&&index>0)show(index-1);
+    }
+  },{passive:true});
+  story.addEventListener('touchcancel',()=>start=null,{passive:true});
+  const snow=document.querySelector('.snow');
+  for(let i=0;i<35;i++){
+    const el=document.createElement('span'); el.className='flake';
+    el.style.cssText='--x:'+((i*37.27)%100)+'%;--s:'+(2+(i%4))+'px;--o:'+(0.18+(i%6)*0.09)+';--t:'+(9+i%8)+'s;--d:-'+(i*1.21%16)+'s;--drift:'+(-50+i*13%100)+'px';
+    snow.append(el);
+  }
+  // FALLING VALENTINE HEARTS
+
+document.getElementById('celebrate').addEventListener('click', () => {
+
+    document.getElementById('valentine-response').textContent = '♡';
+
+    if (reduced.matches) return;
+
+    const holder = document.getElementById('confetti');
+
+    // SETTINGS - change these whenever you like
+
+    const numberOfHearts = 50;
+    const minimumSize = 25;
+    const maximumSize = 60;
+
+    const colours = [
+        '#ff477e',
+        '#ff85a1',
+        '#c9184a',
+        '#ffb3c6',
+        '#d4af37',
+        '#fff0e0'
+    ];
+
+    // Create a new batch of hearts every time
+
+    for (let i = 0; i < numberOfHearts; i++) {
+
+        const heart = document.createElement('span');
+
+        heart.className = 'celebrate';
+        heart.textContent = '♥';
+
+        // Random horizontal position
+        heart.style.setProperty(
+            '--x', Math.random() * 100 + '%'
+        );
+
+        // Random size
+        heart.style.setProperty(
+            '--s',
+            (minimumSize + Math.random() *
+            (maximumSize - minimumSize)) + 'px'
+        );
+
+        // Random colour
+        heart.style.setProperty(
+            '--c',
+            colours[Math.floor(Math.random() * colours.length)]
+        );
+
+        // Random sideways movement
+        heart.style.setProperty(
+            '--drift', (Math.random() * 160 - 80) + 'px'
+        );
+
+        // Random starting delay
+        heart.style.setProperty(
+            '--d', Math.random() * 0.8 + 's'
+        );
+
+        // Random falling duration
+        heart.style.setProperty(
+            '--duration', (2.5 + Math.random() * 2) + 's'
+        );
+
+        // Random direction and rotation amount
+        const direction = Math.random() < 0.5 ? 1 : -1;
+        const rotation = direction * (180 + Math.random() * 540);
+        
+        heart.style.setProperty(
+            '--rotation', rotation + 'deg'
+        );
+
+        // ADD the new heart without deleting existing ones
+        holder.append(heart);
+
+        // Automatically remove this individual heart
+        // after its animation has completed
+        heart.addEventListener('animationend', () => {
+            heart.remove();
+        }, { once: true });
+
+    }
+
+});
+  show(0);
+})();
+</script>
+</body>
+</html>
